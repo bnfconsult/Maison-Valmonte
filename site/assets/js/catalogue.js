@@ -32,8 +32,8 @@ window.CATALOGUE = {
     {
       ref: 'affiche-leopard', nom: "Léopard dans un arbre",
       categorie: 'affiches', type: 'affiche', statut: 'disponible', prix: null, // prix à confirmer
-      photo: 'affiches/affiche-leopard.jpg', vignette: 'affiches/vignettes/affiche-leopard.jpg',
-      description: "Un léopard descend le long d'un tronc, en noir et blanc sur fond blanc. Affiche disponible au format A3 ou A1.",
+      photo: 'affiches/affiche-leopard-valmonte.jpg', vignette: 'affiches/vignettes/affiche-leopard-valmonte.jpg',
+      description: "Un léopard descend le long d'un tronc, en noir et blanc sur fond blanc, sous le titre Valmonte. Affiche disponible au format A3 ou A1.",
       details: [['Formats', 'A3 ou A1']]
     },
     {
