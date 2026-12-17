@@ -407,6 +407,38 @@
     return v;
   }
 
+  // Le vol ne fait bouger que « transform » (et un recadrage pour les photos) : aucune mise en page
+  // n'est recalculée pendant l'animation, elle reste fluide même sur un téléphone modeste.
+  function trajet(base, r) {
+    var s = Math.max(r.width / base.width, r.height / base.height);
+    return {
+      transform: 'translate(' + (r.left + r.width / 2 - base.left - base.width / 2) + 'px, ' +
+        (r.top + r.height / 2 - base.top - base.height / 2) + 'px) scale(' + s + ')',
+      x: Math.max(0, (base.width - r.width / s) / 2),
+      y: Math.max(0, (base.height - r.height / s) / 2)
+    };
+  }
+  function vol2(vol, base, de, vers, duree) {
+    var a = trajet(base, de), b = trajet(base, vers);
+    var rogne = a.x > 0.5 || a.y > 0.5 || b.x > 0.5 || b.y > 0.5;
+    return vol.animate([a, b].map(function (k) {
+      var image = { transform: k.transform };
+      if (rogne) image.clipPath = 'inset(' + k.y + 'px ' + k.x + 'px)';
+      return image;
+    }), { duration: duree, easing: LENT, fill: 'both' });
+  }
+
+  // Grande photo préparée dès le survol ou le toucher : le clic s'affiche sans attente.
+  function preparer(e) {
+    var c = e.target.closest && e.target.closest('.carte-produit');
+    var p = c && produit(c.dataset.ref);
+    if (p && !p.preparee) { p.preparee = true; decoder(DOSSIER + p.photo); }
+  }
+  if (grille) {
+    grille.addEventListener('pointerover', preparer, { passive: true });
+    grille.addEventListener('touchstart', preparer, { passive: true });
+  }
+
   function ouvrirZoom(carteEl) {
     if (!zoom || etat !== 'ferme' || !carteEl) return;
     var p = produit(carteEl.dataset.ref);
@@ -425,7 +457,7 @@
 
     var depart = rectCarte(courant);
     var arrivee = rectAffiche(zImage, img.naturalWidth, img.naturalHeight);
-    var vol = volant(img.currentSrc || img.src, depart, estMural(p));
+    var vol = volant(img.currentSrc || img.src, arrivee, estMural(p));
     img.style.visibility = 'hidden';
     zImage.style.opacity = '0';
 
@@ -433,7 +465,7 @@
     animsZoom = [
       fond.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 450 * d, easing: 'ease', fill: 'both' }),
       panneau.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 380 * d, delay: 180 * d, easing: 'ease', fill: 'both' }),
-      vol.animate([cadre(depart), cadre(arrivee)], { duration: 720 * d, easing: LENT, fill: 'both' }),
+      vol2(vol, arrivee, depart, arrivee, 560 * d),
       zSurtitre.animate([{ opacity: 0, transform: 'translateY(10px)' }, { opacity: 1, transform: 'none' }], { duration: 600 * d, delay: 380 * d, easing: LENT, fill: 'both' }),
       zTitre.animate([{ transform: 'translateY(105%)' }, { transform: 'translateY(0)' }], { duration: 750 * d, delay: 420 * d, easing: LENT, fill: 'both' }),
       zMarque.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 700 * d, delay: 450 * d, easing: 'ease', fill: 'both' }),
@@ -442,7 +474,8 @@
       zContenu.animate([{ opacity: 0, transform: 'translateY(16px)' }, { opacity: 1, transform: 'none' }], { duration: 650 * d, delay: 480 * d, easing: LENT, fill: 'both' })
     ];
 
-    tout(animsZoom).then(function () {
+    var prete = zImage.decode ? zImage.decode().catch(function () {}) : null;
+    Promise.all([tout(animsZoom), prete]).then(function () {
       zImage.style.opacity = '';
       vol.remove();
       animsZoom.forEach(function (a) { a.cancel(); });
@@ -493,7 +526,7 @@
       zInfos.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 220 * d, easing: 'ease', fill: 'both' }),
       panneau.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 320 * d, delay: 80 * d, easing: 'ease', fill: 'both' }),
       fond.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 480 * d, delay: 60 * d, easing: 'ease', fill: 'both' }),
-      vol.animate([cadre(depart), cadre(arrivee)], { duration: 640 * d, easing: LENT, fill: 'both' })
+      vol2(vol, depart, depart, arrivee, 480 * d)
     ];
 
     tout(animsZoom).then(function () {
