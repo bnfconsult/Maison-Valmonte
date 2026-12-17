@@ -39,8 +39,8 @@ window.CATALOGUE = {
     {
       ref: 'affiche-dalmatien', nom: "Dalmatien en sweat noir",
       categorie: 'affiches', type: 'affiche', statut: 'disponible', prix: null, // prix à confirmer
-      photo: 'affiches/affiche-dalmatien.jpg', vignette: 'affiches/vignettes/affiche-dalmatien.jpg',
-      description: "Un dalmatien encapuchonné, langue au vent : un portrait en noir et blanc plein d'humour. Affiche disponible au format A3 ou A1.",
+      photo: 'affiches/affiche-dalmatien-valmonte.jpg', vignette: 'affiches/vignettes/affiche-dalmatien-valmonte.jpg',
+      description: "Un dalmatien encapuchonné, langue au vent : un portrait en noir et blanc plein d'humour, sous le titre Valmonte. Affiche disponible au format A3 ou A1.",
       details: [['Formats', 'A3 ou A1']]
     },
     {
