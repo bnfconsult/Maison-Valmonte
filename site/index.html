@@ -16,6 +16,26 @@
   <link rel="icon" type="image/png" sizes="32x32" href="assets/images/marque/favicon-32.png">
   <link rel="icon" type="image/png" sizes="48x48" href="assets/images/marque/favicon-48.png">
   <link rel="apple-touch-icon" href="assets/images/marque/apple-touch-icon.png">
+  <script>
+    /* Intro de première visite : décidée avant le premier affichage (aucun flash du site). */
+    (function () {
+      var REJOUER_A_CHAQUE_CHARGEMENT = true; // phase de test ; en production : false = une seule fois par visiteur
+      var FOND = 'noir';   // fond de l'intro : 'noir' (logo blanc) ou 'blanc' (logo noir) ; ?intro=blanc pour essayer
+      var MODE = 'miniature'; // 'defile' (les pièces défilent puis rejoignent la collection) ou 'miniature' ; ?intro=miniature
+      try {
+        var d = document.documentElement;
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        if (location.hash) return; // lien direct vers une section : on entre sans intro
+        var forcer = /[?&]intro\b/.test(location.search);
+        if (!REJOUER_A_CHAQUE_CHARGEMENT && !forcer && localStorage.getItem('intro-vue')) return;
+        d.setAttribute('data-intro', (location.search.match(/[?&]intro=(noir|blanc)/) || [])[1] || FOND);
+        d.setAttribute('data-intro-mode', (location.search.match(/[?&]intro=(defile|miniature)/) || [])[1] || MODE);
+        d.classList.add('avec-intro');
+        // Filet de sécurité : si le script de l'intro ne démarre pas, le site s'affiche quand même.
+        window.__introSecours = setTimeout(function () { d.classList.remove('avec-intro'); }, 8000);
+      } catch (e) { /* stockage indisponible : pas d'intro */ }
+    })();
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap">
