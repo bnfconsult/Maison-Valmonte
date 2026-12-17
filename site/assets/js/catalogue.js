@@ -7,7 +7,7 @@
      <dossier>/<ref>.jpg                   grande photo (zoom)
      <dossier>/vignettes/<ref>.jpg         petite photo (grille, panier), facultative
      <dossier>/presentation-<ref>.jpg      mise en situation (-2, -3… s'il y en a plusieurs), facultative
-   type : 'tableau' = œuvre montrée en entier sur un mur ; 'photo' = photo d'objet.
+   type : 'tableau' = œuvre unique montrée en entier sur un mur ; 'affiche' = même présentation, plusieurs exemplaires ; 'photo' = photo d'objet.
    statut : 'disponible' ou 'vendu'.   prix : en euros, ou null pour afficher « Prix sur demande ».
    ========================================================================== */
 
@@ -23,7 +23,8 @@ window.CATALOGUE = {
     { id: 'vases', nom: 'Vases' },
     { id: 'luminaires', nom: 'Luminaires' },
     { id: 'mobilier', nom: 'Mobilier' },
-    { id: 'art', nom: 'Art mural' }
+    { id: 'art', nom: 'Art mural' },
+    { id: 'affiches', nom: 'Affiches' }
   ],
 
   produits: [
@@ -93,6 +94,64 @@ window.CATALOGUE = {
       photo: 'luminaires/lampe-buche.jpg', vignette: 'luminaires/vignettes/lampe-buche.jpg',
       description: "Un pied taillé dans un tronc de bois brut, aux veines profondes et aux formes laissées libres, coiffé d'un abat-jour de lin naturel. Une lampe sculpture, chaleureuse, qui fait entrer la matière du bois au cœur de la pièce.",
       details: [['Matières', 'Bois massif, lin et laiton']]
+    },
+
+    /* ---- Affiches (A3 ou A1) ---- */
+    {
+      ref: 'affiche-leopard', nom: "Léopard dans un arbre",
+      categorie: 'affiches', type: 'affiche', statut: 'disponible', prix: null, // prix à confirmer
+      photo: 'affiches/affiche-leopard.jpg', vignette: 'affiches/vignettes/affiche-leopard.jpg',
+      description: "Un léopard descend le long d'un tronc, en noir et blanc sur fond blanc. Affiche disponible au format A3 ou A1.",
+      details: [['Formats', 'A3 ou A1']]
+    },
+    {
+      ref: 'affiche-dalmatien', nom: "Dalmatien en sweat noir",
+      categorie: 'affiches', type: 'affiche', statut: 'disponible', prix: null, // prix à confirmer
+      photo: 'affiches/affiche-dalmatien.jpg', vignette: 'affiches/vignettes/affiche-dalmatien.jpg',
+      description: "Un dalmatien encapuchonné, langue au vent : un portrait en noir et blanc plein d'humour. Affiche disponible au format A3 ou A1.",
+      details: [['Formats', 'A3 ou A1']]
+    },
+    {
+      ref: 'affiche-911-golf', nom: "Porsche 911 verte au golf",
+      categorie: 'affiches', type: 'affiche', statut: 'disponible', prix: null, // prix à confirmer
+      photo: 'affiches/affiche-911-golf.jpg', vignette: 'affiches/vignettes/affiche-911-golf.jpg',
+      description: "Une 911 vert profond, sac de golf sur le toit, sous un grand ciel bleu peint en matière. Affiche disponible au format A3 ou A1.",
+      details: [['Formats', 'A3 ou A1']]
+    },
+    {
+      ref: 'affiche-911-montagne', nom: "Porsche 911 en montagne",
+      categorie: 'affiches', type: 'affiche', statut: 'disponible', prix: null, // prix à confirmer
+      photo: 'affiches/affiche-911-montagne.jpg', vignette: 'affiches/vignettes/affiche-911-montagne.jpg',
+      description: "Une 911 vue de dos sur une route enneigée, face aux sommets. Affiche disponible au format A3 ou A1.",
+      details: [['Formats', 'A3 ou A1']]
+    },
+    {
+      ref: 'affiche-356', nom: "Porsche 356 n°60",
+      categorie: 'affiches', type: 'affiche', statut: 'disponible', prix: null, // prix à confirmer
+      photo: 'affiches/affiche-356.jpg', vignette: 'affiches/vignettes/affiche-356.jpg',
+      description: "Une 356 argent au numéro 60, portée par deux rubans bordeaux. Affiche disponible au format A3 ou A1.",
+      details: [['Formats', 'A3 ou A1']]
+    },
+    {
+      ref: 'affiche-911-rouge', nom: "Porsche 911 rouge minimaliste",
+      categorie: 'affiches', type: 'affiche', statut: 'disponible', prix: null, // prix à confirmer
+      photo: 'affiches/affiche-911-rouge.jpg', vignette: 'affiches/vignettes/affiche-911-rouge.jpg',
+      description: "Une 911 rouge posée sur une diagonale noir et blanc : une composition épurée. Affiche disponible au format A3 ou A1.",
+      details: [['Formats', 'A3 ou A1']]
+    },
+    {
+      ref: 'affiche-ferrari-308', nom: "Ferrari 308 au palmier",
+      categorie: 'affiches', type: 'affiche', statut: 'disponible', prix: null, // prix à confirmer
+      photo: 'affiches/affiche-ferrari-308.jpg', vignette: 'affiches/vignettes/affiche-ferrari-308.jpg',
+      description: "Une 308 rouge devant une façade blanche, un palmier et un ciel turquoise. Affiche disponible au format A3 ou A1.",
+      details: [['Formats', 'A3 ou A1']]
+    },
+    {
+      ref: 'affiche-le-mans', nom: "Circuit de la Sarthe, 24 Heures du Mans",
+      categorie: 'affiches', type: 'photo', statut: 'disponible', prix: null, // prix à confirmer
+      photo: 'affiches/affiche-le-mans.jpg', vignette: 'affiches/vignettes/affiche-le-mans.jpg',
+      description: "Le tracé du circuit du Mans, ses caractéristiques et son histoire, sur fond bleu nuit. Photo de l'affiche encadrée en situation. Affiche disponible au format A3 ou A1.",
+      details: [['Formats', 'A3 ou A1']]
     }
   ]
 };

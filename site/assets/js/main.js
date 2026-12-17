@@ -59,6 +59,7 @@
     return null;
   }
   function estUnique(p) { return p.type === 'tableau'; }
+  function estMural(p) { return p.type === 'tableau' || p.type === 'affiche'; }
   function estSelectionne(ref) { return !!ligneSelection(ref); }
   function nombrePieces() { return selection.reduce(function (n, l) { return n + l.qte; }, 0); }
   function ajouter(ref) {
@@ -131,7 +132,7 @@
 
   function carte(p, i) {
     var vendu = p.statut === 'vendu';
-    var li = creer('li', 'carte-produit' + (p.type === 'tableau' ? ' carte-produit--tableau' : '') + (vendu ? ' est-vendue' : ''));
+    var li = creer('li', 'carte-produit' + (estMural(p) ? ' carte-produit--tableau' : '') + (vendu ? ' est-vendue' : ''));
     li.dataset.ref = p.ref;
     li.dataset.categorie = p.categorie;
     li.dataset.prix = p.prix == null ? '' : p.prix; // vide = prix sur demande
@@ -316,7 +317,7 @@
 
   function remplirZoom(p) {
     var vendu = p.statut === 'vendu';
-    zoom.classList.toggle('zoom--tableau', p.type === 'tableau');
+    zoom.classList.toggle('zoom--tableau', estMural(p));
     zImage.src = DOSSIER + (p.vignette || p.photo);
     zImage.classList.remove('est-presentation');
     zImage.alt = p.nom + (p.artiste ? ', ' + p.artiste : '');
@@ -341,7 +342,7 @@
       b.dataset.vue = i;
       b.setAttribute('aria-pressed', String(i === 0));
       b.setAttribute('aria-label', i === 0
-        ? (p.type === 'tableau' ? "Voir l'œuvre" : 'Voir la pièce')
+        ? (estMural(p) ? "Voir l'œuvre" : 'Voir la pièce')
         : 'Voir la présentation' + (presentations.length > 1 ? ' ' + i : ''));
       var im = creer('img');
       im.src = DOSSIER + src;
@@ -391,7 +392,7 @@
   }
   function rectCarte(c) {
     // Tableau : l'œuvre elle-même ; photo : la zone visible de la carte.
-    return c.produit.type === 'tableau' ? rectAffiche(c.img) : rectAffiche(c.img.parentNode);
+    return estMural(c.produit) ? rectAffiche(c.img) : rectAffiche(c.img.parentNode);
   }
   function cadre(r) { return { left: r.left + 'px', top: r.top + 'px', width: r.width + 'px', height: r.height + 'px' }; }
   function volant(src, r, tableau) {
@@ -424,7 +425,7 @@
 
     var depart = rectCarte(courant);
     var arrivee = rectAffiche(zImage, img.naturalWidth, img.naturalHeight);
-    var vol = volant(img.currentSrc || img.src, depart, p.type === 'tableau');
+    var vol = volant(img.currentSrc || img.src, depart, estMural(p));
     img.style.visibility = 'hidden';
     zImage.style.opacity = '0';
 
@@ -481,7 +482,7 @@
     }
     var depart = rectAffiche(zImage, c.img.naturalWidth, c.img.naturalHeight);
     var arrivee = rectCarte(c);
-    var vol = volant(c.oeuvre, depart, c.produit.type === 'tableau');
+    var vol = volant(c.oeuvre, depart, estMural(c.produit));
     zImage.style.opacity = '0';
 
     var d = mouvementReduit ? 0 : 1;
@@ -561,7 +562,7 @@
       if (!p) return;
       if (p.prix == null) surDemande += l.qte; else total += p.prix * l.qte;
       var li = creer('li', 'panier-ligne');
-      var img = creer('img', 'panier-vignette' + (p.type === 'tableau' ? ' panier-vignette--tableau' : ''));
+      var img = creer('img', 'panier-vignette' + (estMural(p) ? ' panier-vignette--tableau' : ''));
       img.src = DOSSIER + (p.vignette || p.photo);
       img.alt = '';
 
