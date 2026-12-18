@@ -618,20 +618,21 @@
     formulaire.querySelector('[data-demande-retour]').addEventListener('click', function () { vuePanier('liste'); });
     formulaire.addEventListener('submit', function (e) {
       e.preventDefault();
-      var demande = {};
-      ['nom', 'email', 'telephone', 'ville', 'message', 'site'].forEach(function (n) { demande[n] = formulaire.elements[n].value.trim(); });
-      demande.articles = selection.map(function (l) {
-        var p = produit(l.ref);
-        return p && { nom: p.nom, qte: l.qte, prix: p.prix };
-      }).filter(Boolean);
+      var champ = function (n) { return formulaire.elements[n].value.trim(); };
+      var demande = {
+        nom: champ('nom'), email: champ('email'), telephone: champ('telephone'), message: champ('message'),
+        articles: selection.map(function (l) { var p = produit(l.ref); return p ? l.qte + ' x ' + p.nom : ''; }).filter(Boolean).join(', '),
+        _replyto: champ('email'), _subject: 'Demande Valmonte', _captcha: 'false', _template: 'table', _honey: champ('_honey')
+      };
       erreur.textContent = '';
       envoyer.disabled = true;
       envoyer.textContent = 'Envoi…';
-      // Envoi en texte simple : Google Apps Script l'accepte sans requête préalable.
-      fetch(BOUTIQUE.formulaire, { method: 'POST', body: JSON.stringify(demande) })
+      fetch('https://formsubmit.co/ajax/' + BOUTIQUE.email, {
+        method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(demande)
+      })
         .then(function (r) { return r.json(); })
         .then(function (r) {
-          if (!r.ok) throw new Error();
+          if (String(r.success) !== 'true') throw new Error();
           selection.length = 0;
           ecrire();
           majSelection();

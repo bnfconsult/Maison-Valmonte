@@ -13,7 +13,7 @@
 
 /* Coordonnées de la maison, utilisées par le panier */
 window.BOUTIQUE = {
-  formulaire: '',       // adresse du script Google (demandes de commande)
+  email: 'EMAIL_COMMANDES', // adresse qui reçoit les demandes (via FormSubmit)
   telephone: '',        // numéro appelé depuis le panier, au format international, ex. '+33612345678'
   telephoneAffiche: ''  // le même, tel qu'il s'affiche, ex. '06 12 34 56 78'
 };
