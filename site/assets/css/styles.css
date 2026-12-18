@@ -1175,3 +1175,15 @@ html { scrollbar-gutter: stable; }
   *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
   .apparait { opacity: 1; transform: none; }
 }
+
+/* ---------- Demande de commande ---------- */
+.panier-form { flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 14px; padding: 22px 28px 26px; }
+.panier-form[hidden], .panier-merci[hidden], .zoom-payer[hidden] { display: none; }
+.panier-form > * { flex: none; }
+.panier-form-titre { font-family: var(--serif-titre); font-size: 1.6rem; color: var(--encre); }
+.panier-form label { display: grid; gap: 4px; font-size: 0.64rem; letter-spacing: 0.26em; text-transform: uppercase; color: var(--encre-douce); }
+.panier-form input, .panier-form textarea { font: inherit; font-size: 1rem; letter-spacing: 0; text-transform: none; color: var(--encre); background: transparent; border: 1px solid var(--filet); border-radius: 0; padding: 10px 12px; }
+.panier-form .panier-piege { position: absolute; left: -9999px; }
+.panier-form .lien-trait { align-self: center; }
+.panier-merci { padding: 48px 28px; text-align: center; font-family: var(--serif-titre); font-size: 1.5rem; color: var(--encre); }
+.zoom-payer { display: block; text-align: center; }

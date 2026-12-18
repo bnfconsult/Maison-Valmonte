@@ -305,6 +305,10 @@
     });
   }
 
+  function lienPaiement(p) {
+    return p.statut !== 'vendu' && p.prix != null && /^https:\/\/(buy|book|donate)\.stripe\.com\//.test(p.lienPaiement || '') ? p.lienPaiement : '';
+  }
+
   function majCta() {
     if (!courant || !zCta) return;
     var p = courant.produit;
@@ -351,6 +355,9 @@
       zVues.appendChild(b);
     });
 
+    var payer = zoom.querySelector('.zoom-payer');
+    payer.hidden = !lienPaiement(p);
+    if (lienPaiement(p)) payer.href = lienPaiement(p);
     zPrix.textContent = vendu ? 'Pièce vendue' : prixFormate(p.prix);
     zCta.disabled = vendu;
     zCta.removeAttribute('aria-pressed');
@@ -579,11 +586,61 @@
       if (etatPanier !== 'ouvert') return;
       if (e.key === 'Escape') { e.preventDefault(); fermerPanier(); return; }
       if (e.key !== 'Tab') return;
-      var focusables = Array.prototype.filter.call(pBoite.querySelectorAll('button, a[href]'), function (x) { return !x.closest('[hidden]'); });
+      var focusables = Array.prototype.filter.call(pBoite.querySelectorAll('button, a[href], input:not([tabindex]), textarea'), function (x) { return !x.closest('[hidden]'); });
       var premier = focusables[0], dernier = focusables[focusables.length - 1];
       if (!pBoite.contains(document.activeElement)) { e.preventDefault(); premier.focus(); }
       else if (e.shiftKey && document.activeElement === premier) { e.preventDefault(); dernier.focus(); }
       else if (!e.shiftKey && document.activeElement === dernier) { e.preventDefault(); premier.focus(); }
+    });
+  }
+
+  /* ---------- Demande de commande ---------- */
+
+  // 'liste' : la sélection ; 'form' : les coordonnées ; 'merci' : la confirmation.
+  function vuePanier(vue) {
+    var form = panier.querySelector('[data-demande]');
+    if (!form) return;
+    form.hidden = vue !== 'form';
+    panier.querySelector('[data-merci]').hidden = vue !== 'merci';
+    if (vue === 'liste') { remplirPanier(); return; }
+    pListe.hidden = pPied.hidden = pVide.hidden = true;
+  }
+
+  if (panier && panier.querySelector('[data-demande]')) {
+    var formulaire = panier.querySelector('[data-demande]');
+    var erreur = formulaire.querySelector('[data-demande-erreur]');
+    var envoyer = formulaire.querySelector('[type="submit"]');
+    panier.querySelector('[data-demander]').addEventListener('click', function () {
+      erreur.textContent = '';
+      vuePanier('form');
+      formulaire.elements.nom.focus();
+    });
+    formulaire.querySelector('[data-demande-retour]').addEventListener('click', function () { vuePanier('liste'); });
+    formulaire.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var champ = function (n) { return formulaire.elements[n].value.trim(); };
+      var demande = {
+        nom: champ('nom'), email: champ('email'), telephone: champ('telephone'), message: champ('message'),
+        articles: selection.map(function (l) { var p = produit(l.ref); return p ? l.qte + ' x ' + p.nom : ''; }).filter(Boolean).join(', '),
+        _replyto: champ('email'), _subject: 'Demande Valmonte', _captcha: 'false', _template: 'table', _honey: champ('_honey')
+      };
+      erreur.textContent = '';
+      envoyer.disabled = true;
+      envoyer.textContent = 'Envoi…';
+      fetch('https://formsubmit.co/ajax/' + BOUTIQUE.email, {
+        method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(demande)
+      })
+        .then(function (r) { return r.json(); })
+        .then(function (r) {
+          if (String(r.success) !== 'true') throw new Error();
+          selection.length = 0;
+          ecrire();
+          majSelection();
+          formulaire.reset();
+          vuePanier('merci');
+        })
+        .catch(function () { erreur.textContent = "L'envoi n'a pas abouti. Merci de réessayer dans un instant."; })
+        .then(function () { envoyer.disabled = false; envoyer.textContent = 'Envoyer ma demande'; });
     });
   }
 
@@ -624,6 +681,14 @@
         texte.appendChild(quantite);
       }
 
+      if (lienPaiement(p)) {
+        var payer = creer('a', 'lien-trait', 'Payer');
+        payer.href = lienPaiement(p);
+        payer.target = '_blank';
+        payer.rel = 'noopener';
+        texte.appendChild(payer);
+      }
+
       var boutonRetirer = creer('button', 'panier-retirer');
       boutonRetirer.type = 'button';
       boutonRetirer.dataset.retirer = p.ref;
@@ -649,6 +714,7 @@
     if (!panier || etatPanier !== 'ferme') return;
     retourPanier = document.activeElement;
     remplirPanier();
+    vuePanier('liste');
     etatPanier = 'ouverture';
     panier.hidden = false;
     document.documentElement.classList.add('panier-ouvert');
