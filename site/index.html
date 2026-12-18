@@ -39,7 +39,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap">
-  <link rel="stylesheet" href="assets/css/styles.css?v=12">
+  <link rel="stylesheet" href="assets/css/styles.css?v=13">
 </head>
 <body>
   <a class="lien-evitement" href="#contenu">Aller au contenu</a>
@@ -250,6 +250,7 @@
           </div>
           <div class="zoom-achat">
             <p class="zoom-prix"></p>
+            <a class="zoom-cta zoom-payer" target="_blank" rel="noopener" hidden>Payer</a>
             <button class="zoom-cta" type="button">Cet article m'intéresse</button>
             <p class="zoom-note"></p>
           </div>
@@ -277,20 +278,29 @@
       <div class="panier-pied" data-panier-pied>
         <p class="panier-total"><span>Total</span><strong data-panier-total></strong></p>
         <p class="panier-note" data-panier-note></p>
-        <a class="panier-appel" href="#" data-appel>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M6.6 3.5h2.8l1.4 4.2-2 1.4a12.5 12.5 0 0 0 6.1 6.1l1.4-2 4.2 1.4v2.8a2 2 0 0 1-2.2 2A17 17 0 0 1 4.6 5.7a2 2 0 0 1 2-2.2z"/></svg>
-          <span>Appeler la maison</span>
-          <span class="panier-numero" data-numero></span>
-        </a>
-        <p class="panier-mention">Réservation, conseil et livraison : nous organisons tout avec vous par téléphone.</p>
+        <button class="panier-appel" type="button" data-demander>Demander cette sélection</button>
+        <p class="panier-mention">Réservation, conseil et livraison : nous organisons tout avec vous par e-mail.</p>
       </div>
+      <form class="panier-form" data-demande hidden>
+        <p class="panier-form-titre">Être recontacté par e-mail</p>
+        <label>Nom<input name="nom" autocomplete="name" maxlength="100" required></label>
+        <label>E-mail<input name="email" type="email" autocomplete="email" maxlength="150" required></label>
+        <label>Téléphone (facultatif)<input name="telephone" type="tel" autocomplete="tel" maxlength="30"></label>
+        <label>Ville<input name="ville" autocomplete="address-level2" maxlength="100"></label>
+        <label>Message (facultatif)<textarea name="message" rows="3" maxlength="2000"></textarea></label>
+        <input class="panier-piege" name="site" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <p class="panier-note" data-demande-erreur role="alert"></p>
+        <button class="panier-appel" type="submit">Envoyer ma demande</button>
+        <button class="lien-trait" type="button" data-demande-retour>Retour</button>
+      </form>
+      <p class="panier-merci" data-merci role="status" hidden>Merci pour votre demande. La Maison Valmonte vous répond par e-mail sous 24 h.</p>
     </aside>
   </div>
 
   <div class="toast" role="status" aria-live="polite" data-toast></div>
 
-  <script src="assets/js/catalogue.js?v=17"></script>
+  <script src="assets/js/catalogue.js?v=18"></script>
   <script src="assets/js/logo.js?v=11"></script>
-  <script src="assets/js/main.js?v=14"></script>
+  <script src="assets/js/main.js?v=15"></script>
 </body>
 </html>
